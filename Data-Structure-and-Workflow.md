@@ -1,8 +1,6 @@
-# Data Structure and Workflow
-
 We employ a linear flow model to generate the layouts of storyline visualizations and the detailed definitions of the data structures in our optimization framework.
 
-
+![iStoryline-pipeline-mini](https://user-images.githubusercontent.com/18184786/67398371-d21ef380-f5aa-11e9-93ba-08c3a6b0e837.png)
 
 ## Step 0 Input
 
