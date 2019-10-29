@@ -1,0 +1,44 @@
+# Public APIs
+
+We implement **3 base classes** to enable users to interactively construct the storyline layouts, namely, DataStore, SessionTable, and CharacterStore. We also develop **13 functions** to assis users in customizing and editing the automatically-generated storyline layouts, which are listed as following:
+
+![iStoryline-apis](https://user-images.githubusercontent.com/18184786/67787124-502e3f00-fa70-11e9-9e92-e1da8cf7b70b.png)
+
+## Basic Usage
+
+```javascript
+import iStoryline from "istoryline"
+let iStoryliner = new iStoryline();
+
+// generate storyline visualizations from the story script
+let storyScriptUrl = './data/Redhat.xml';
+
+// graph can be drawed using any canvas or svg libraries
+let graph = iStoryliner.readFile(storyScriptUrl);
+```
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>sort</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>bend</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>straighten</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>compress</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>expand</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>space</b>(interSep, outerSep)
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>merge</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>split</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>adjust</b>(<i>names</i>, <i>range</i>, <i>points</i>[, <i>ctrs</i>])
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>related</b>(<i>names</i>, <i>range</i>, <i>style</i>[, <i>ctrs</i>])
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>stylish</b>(<i>names</i>, <i>range</i>, <i>style</i>[, <i>ctrs</i>])
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>reshape</b>(<i>upperPath</i>, <i>lowerPath</i>[, <i>ctrs</i>])
+
+<a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>scale</b>(<i>width</i>, <i>height</i>[, <i>reserveRatio</i>])
