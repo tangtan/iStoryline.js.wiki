@@ -11,21 +11,51 @@ import iStoryline from "istoryline"
 let iStoryliner = new iStoryline();
 
 // generate storyline visualizations from the story script
-let storyScriptUrl = './data/Redhat.xml';
+let storyScriptUrl = './data/Redcap.xml';
 
 // graph can be drawed using any canvas or svg libraries
-let graph = iStoryliner.readFile(storyScriptUrl);
+let graph = await iStoryliner.readFile(storyScriptUrl);
 ```
 
 <a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>sort</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
 
+Changes the order of lines
+
+```javascript
+let graph = iStoryliner.sort(['Red cap', 'Mother'], [1, 10]);
+```
+
 <a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>bend</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
+
+Bends a line
+
+```javascript
+let graph = iStoryliner.bend(['Mother'], [10]);
+```
 
 <a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>straighten</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
 
+Straightens a line
+
+```javascript
+let graph = iStoryliner.straighten(['Red cap'], [1, 20]);
+```
+
 <a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>compress</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
 
+Compress white space
+
+```javascript
+let graph = iStoryliner.compress(['Red cap', 'Wolf'], [1, 20], scale=0.5);  // scale < 1
+```
+
 <a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>expand</b>(<i>names</i>, <i>range</i>[, <i>ctrs</i>])
+
+Expand white space
+
+```javascript
+let graph = iStoryliner.expand(['Red cap', 'Wolf'], [1, 20], scale=2);  // scale > 1
+```
 
 <a name="_sort" href="#_sort">#</a> <i>iStoryliner</i>.<b>space</b>(interSep, outerSep)
 
