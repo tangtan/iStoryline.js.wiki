@@ -1,106 +1,97 @@
-We employ a linear flow model to generate the layouts of storyline visualizations and the detailed definitions of the data structures in our optimization framework.
+We employ a linear workflow to generate the layouts of storyline visualizations.
 
-![iStoryline-pipeline-mini](https://user-images.githubusercontent.com/18184786/67398371-d21ef380-f5aa-11e9-93ba-08c3a6b0e837.png)
+![Workflow](https://user-images.githubusercontent.com/18184786/88257998-a7a4c700-ccf1-11ea-82d9-fbf988ccfbba.png)
 
 ## Step 0 Input
 
-Two kinds of inputs could be handled, namely, the story scripts and the user interactions. The inputs would be translated into the `Story` object defined as following:
+The input story script would be translated into the `Story` object defined as following:
 
 ```javascript
 var story = {
-  entities: [], // character names
-  keyTimeframe: [], // timestamps when events happens
-  timeframeTable: new Map(), // characters map to their life spans
-  sessionTable: new Map(), // sessionIDs map to characters
-  locationTree: {}, // hierarchical location info
-  // ...
-}
-
-var timeframeTable = {
-  'characterName': [[0, 100], [150, 200]],
-  // ...
-}
-
-var sessionTable = {
-  1: {'start': 0, 'end': 10, 'entity': 'characterName'},
-  // ...
-}
-
-var locationTree = {
-  name: 'locationName', 
-  sessions: [], // sessionIDs contained in this locationNode
-  entities: [], // characterNames contained in this locationNode
-  children: [], // locationNodes who are children to the root locationNode
+    _characters: [], // the names of characters
+    _locations: [],  // the names of locations
+    _timeStamps: [], // the key timestamps when lines converge or diverge
+    _positions: [],  // the geometry points of storylines
+    _paths: [],      // the svg paths of positions
+    _tableMap: [     // 2D tables that record algorithm results: each row represents one character and each column indicates a timespan
+        'character': new Table(),  // the status of characters
+        'location': new Table(),   // the ID of the locations
+        'session': new Table(),    // the ID of the sessions
+    ],
 }
 ```
 
 ## Step 1 Order
 
-The translated story will be then processed by `storyOrder` function that comprises of three alternative sorting functions, namely, `GreedySort`,`LocationSort`, and `StreamSort`. The characters will be sorted in the y-axis to minimize the crossings between two consecutive timespans.
+The `story` will be then processed by `storyOrder` generator that comprises of alternative sorting functions (e.g., `GreedySort`). The characters will be sorted in the y-axis to minimize the crossings between two consecutive timespans.
 
 ```javascript
 var story = {
-  // ...
-  sequence: new Map(), // orderID map to characters
-  // ...
+    //...
+    _tableMap: [     // 2D tables that record algorithm results: each row represents one character and each column indicates a timespan
+        'character': new Table(),  // the status of characters
+        'location': new Table(),   // the ID of the locations
+        'session': new Table(),    // the ID of the sessions
+        'order': new Table(),      // the order of characters
+    ],
 }
-
-var sequence = [
-  [1, {'start': 0, 'end': 10, 'entity': 'characterName'}],
-  // ...
-]
 ```
 
 ## Step 2 Align
 
-The story with sequence info will be next processed by `storyAlign` function that intends to minimize the line deviations using `GreeyAlign` and `StreamAlign` functions.
+The `story` will be next processed by `storyAlign` generator that intends to minimize the line deviations using `GreeyAlign` function.
 
 ```javascript
 var story = {
-  // ...
-  alignedSession: new Map(),
-  // ...
+    //...
+    _tableMap: [     // 2D tables that record algorithm results: each row represents one character and each column indicates a timespan
+        'character': new Table(),  // the status of characters
+        'location': new Table(),   // the ID of the locations
+        'session': new Table(),    // the ID of the sessions
+        'order': new Table(),      // the order of characters
+        'align': new Table(),      // the alignment indicators of characters
+    ],
 }
-
-var alignedSession = []
 ```
 
 ## Step 3 Compact
 
-The story with alignedSession will be further processed by the `storyCompact` function to minize the unnecessary white space. Three modules, namely, `GreedySlotCompact`, `OpCompact` , and `OpSlotCompact` are developed.
+The `story` will be further processed by the `storyCompact` generator to minize the unnecessary white space. Now, we only provide `GreedySlotCompact` to calculate an approximated layout.
 
 ```javascript
 var story = {
-  // ...
-  initialNodes: [], // the key points of storyline layouts
-  // ...
+    //...
+    _tableMap: [     // 2D tables that record algorithm results: each row represents one character and each column indicates a timespan
+        'character': new Table(),  // the status of characters
+        'location': new Table(),   // the ID of the locations
+        'session': new Table(),    // the ID of the sessions
+        'order': new Table(),      // the order of characters
+        'align': new Table(),      // the alignment indicators of characters
+        'layout': new Table(),     // the y-position of characters
+    ],
 }
-
-var initialNodes = [
-  [[1, 1], [2, 2], ...],
-  [[3, 3], [4, 4], ...],
-  // ...
-]
 ```
 
-## Step 4 & 5 Render and Transform
+## Step 4 Render
 
-The story with initialNodes will be rendered by `storyRender` function. Two types of rendered nodes will be generated, namely, `smoothNodes` and `sketchNodes` which could be further transformed into different layout shapes.
+The `story` will be rendered by `storyRender` generator. We provide two types of rendering styles, namely, smooth and sketchy, which can be configured in CONSTANTS.js.
 
 ```javascript
 var story = {
-  // ...
-  renderedNodes: [],
-  smoothNodes: [],
-  sketchNodes: [],
-  styleConfig: {}
-  // ...
+    //...
+    _tableMap: [     // 2D tables that record algorithm results: each row represents one character and each column indicates a timespan
+        'character': new Table(),  // the status of characters
+        'location': new Table(),   // the ID of the locations
+        'session': new Table(),    // the ID of the sessions
+        'order': new Table(),      // the order of characters
+        'align': new Table(),      // the alignment indicators of characters
+        'layout': new Table(),     // the y-position of characters
+        'position': new Table(),   // the ID of the positions
+        'path': new Table(),       // the ID of the paths
+    ],
 }
-
-var renderedNodes = [
-  [[[1, 1], [2, 2], ...], [[4, 4], [5, 5], ...], ...], // the line of a character
-  // ...
-]
-
-var styleConfig = {}
 ```
+
+## Step 5 Transform
+
+The layout of `story` could be reshaped by `storyTransform` generator. We provide two types of transforming functions, namely, `freeTransform` and `circleTransform`. The default transformer is `freeTransform` where a horizontal shape is set as a default value. We also provide `circleTransform' for those who prefer radial layouts.
