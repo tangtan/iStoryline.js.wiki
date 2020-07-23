@@ -9,13 +9,13 @@ import iStoryline from "iStoryline.js"
 let iStoryliner = new iStoryline();
 
 // generate storyline visualizations from the story script
-let storyScriptUrl = './data/Redcap.xml';
+let storyScriptUrl = './data/xml/Redcap.xml';
 
 // graph can be drawed using any canvas or svg libraries
-let graph = await iStoryliner.load(storyScriptUrl, fileType='xml');
+let graph = await iStoryliner.load(storyScriptUrl);
 
 // story can be saved as a document
-let graph = iStoryliner.dump(fileName='newRedcap', fileType='xml');
+let graph = iStoryliner.dump(fileName='newRedcap', fileType='json');
 ```
 
 <a name="_addCharacter" href="#_addCharacter">#</a> <i>iStoryliner</i>.<b>addCharacter</b>(<i>names</i>, <i>times</i>)
@@ -81,7 +81,7 @@ let graph = iStoryliner.straighten(['Red cap'], [1, 20]);
 Compress white space
 
 ```javascript
-let graph = iStoryliner.compress(['Red cap', 'Wolf'], [1, 20], scale=0.5);  // scale < 1
+let graph = iStoryliner.compress(['Red cap', 'Wolf'], [1, 20], 0.5);  // scale < 1
 ```
 
 <a name="_extend" href="#_extend">#</a> <i>iStoryliner</i>.<b>expand</b>(<i>names</i>, <i>times</i>[, <i>scale</i>])
@@ -89,7 +89,7 @@ let graph = iStoryliner.compress(['Red cap', 'Wolf'], [1, 20], scale=0.5);  // s
 Expand white space
 
 ```javascript
-let graph = iStoryliner.expand(['Red cap', 'Wolf'], [1, 20], scale=2);  // scale > 1
+let graph = iStoryliner.expand(['Red cap', 'Wolf'], [1, 20], 2);  // scale > 1
 ```
 
 <a name="_space" href="#_space">#</a> <i>iStoryliner</i>.<b>space</b>(<i>interSep</i>, <i>outerSep</i>)
@@ -113,7 +113,7 @@ let graph = iStoryliner.adjust(['Red cap'], [1, 20], [[10, 200], [100, 200]]);
 Connect lines to indicate the semantic relationships
 
 ```javascript
-let graph = iStoryliner.relate(['Red cap', 'Mother'], [1, 10], 'Twine' | 'Knot' | 'Collide' | 'Merge' | 'Split');
+let graph = iStoryliner.relate(['Red cap', 'Mother'], [1, 10], 'Twine' | 'Collide' | 'Merge');
 ```
 
 <a name="_stylish" href="#_stylish">#</a> <i>iStoryliner</i>.<b>stylish</b>(<i>names</i>, <i>times</i>, <i>style</i>)
