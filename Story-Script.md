@@ -6,6 +6,8 @@ We provide two types of story scripts which can be accessed under `data/` direct
 
 The story script is defined as an `XML` document that records story characters and their scenic interactions. We define two kinds of leaf nodes, namely `<Location />` and `<Character />`, which are under the root node `<Story />`. The `<Location />` node contains two necessary attributes: *Name* and *Sessions*. A *Session* refers to a scenic group that contains one or more *Characters*. A *Character* contains one necessary attributes: *Name*. The `<Span />` nodes represent the *Sessions*, which are characterized by a three-tuple: *Start (Time)*, *End (Time)*, and *Session (Id)*. The sample script （Redhat） is as follows:
 
+NOTICE: session ID must be positive values.
+
 ```HTML
 <?xml version="1.0" encoding="utf-8" ?>
 <Story>
