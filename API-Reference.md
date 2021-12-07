@@ -5,7 +5,7 @@ We implement *iStoryliner* to enable users to generate storyline visualizations 
 ## Basic Usage
 
 ```javascript
-import iStoryline from "iStoryline.js"
+import iStoryline from "i-storyline-js"
 let iStoryliner = new iStoryline();
 
 // generate storyline visualizations from the story script
